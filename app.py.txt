@@ -1,0 +1,25 @@
+import streamlit as st
+import google.generativeai as genai
+
+# НАСТРОЙКА СТРАНИЦЫ
+st.set_page_config(page_title="AI Мастер: Диагностика", page_icon="🔧")
+
+st.title("🔧 AI Диагностика Инструмента")
+st.write("Загрузите фото или звук работы инструмента, и ИИ найдет проблему.")
+
+# БЕЗОПАСНОЕ ПОЛУЧЕНИЕ КЛЮЧА
+# Мы берем ключ не из кода, а из секретного хранилища Streamlit
+try:
+    api_key = st.secrets["GOOGLE_API_KEY"]
+    genai.configure(api_key=api_key)
+except KeyError:
+    st.error("API-ключ не найден! Настройте Secrets.")
+    st.stop()
+
+# ИНТЕРФЕЙС
+uploaded_file = st.file_uploader("Загрузите фото или аудио", type=["jpg", "png", "mp3", "wav"])
+
+if uploaded_file and st.button("Провести диагностику"):
+    # Тут будет ваша логика отправки файла в Gemini
+    # ...
+    st.success("Диагностика завершена! (Это пример)")
